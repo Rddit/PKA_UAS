@@ -1,0 +1,94 @@
+==============================================================================
+LAPORAN EVALUASI MODEL SUPPORT VECTOR MACHINE (SVM) - NON-ANN
+Proyek: Analisis Sentimen Ulasan Pengguna GTA VI (PKA)
+==============================================================================
+
+1. RINGKASAN DATASET & KONFIGURASI PIPELINE
+------------------------------------------------------------------------------
+  Dataset Mentah          : D:\PKA_UAS\PKA_UAS\data\reviews.csv
+  Kolom Teks (Auto)       : review_text
+  Kolom Skor (Auto)       : score
+  Skala Rating Terdeteksi : 0–10 (skala 0–10)
+  Aturan Pelabelan        : Skor >= 7: Positif | Skor 5–6: Netral | Skor <= 4: Negatif
+  Jumlah Data Awal        : 43,260
+  Jumlah Data Pasca-EDA   : 42,738
+  Filter Bahasa (en)      : 32,910 (dihapus 9,828 ulasan non-Inggris dari 45 bahasa terdeteksi)
+  Jumlah Data Bersih      : 32,908
+  Rasio Ketidakseimbangan : 10.10x (class_weight=balanced)
+  Pembagian Data          : Train=26,326 (80%) | Test=6,582 (20%) | stratify=y, random_state=42
+  Ekstraksi Fitur TF-IDF  : max_features=5000, ngram_range=(1, 2), vocab_size=5,000
+
+  Distribusi Kelas (Dataset Bersih):
+    - Negatif : 17,949 (54.54%)
+    - Netral  :  1,778 ( 5.40%)
+    - Positif : 13,181 (40.05%)
+
+2. TABEL PERBANDINGAN MODEL SVM
+------------------------------------------------------------------------------
+            model kernel   C gamma class_weight  accuracy  precision_macro  recall_macro  f1_macro  precision_weighted  recall_weighted  f1_weighted  n_support_vectors  train_time_sec  infer_time_sec
+SVM Kernel Linear linear 1.0   N/A     balanced    0.8007           0.6552        0.6880    0.6530              0.8605           0.8007       0.8258              13658          260.92           46.37
+   SVM Kernel RBF    rbf 1.0 scale     balanced    0.8762           0.6991        0.6427    0.6496              0.8552           0.8762       0.8616              16355          313.00           56.28
+
+  Model Accuracy Tertinggi : SVM Kernel RBF (87.62%)
+  Model Macro-F1 Tertinggi : SVM Kernel Linear (65.30%)
+
+3. CLASSIFICATION REPORT & CONFUSION MATRIX DETAIL
+==============================================================================
+
+>>> SVM Kernel Linear
+    Hyperparameters   : {'kernel': 'linear', 'C': 1.0, 'gamma': 'N/A', 'class_weight': 'balanced'}
+    Accuracy          : 0.8007 (80.07%)
+    Precision (Macro) : 0.6552
+    Recall (Macro)    : 0.6880
+    F1-Score (Macro)  : 0.6530
+    F1-Score (Weight) : 0.8258
+    Support Vectors   : 13,658
+    Waktu Latih       : 260.92 detik
+    Waktu Prediksi    : 46.37 detik
+
+    Classification Report:
+              precision    recall  f1-score   support
+
+     Negatif     0.8921    0.7875    0.8365      3590
+      Netral     0.1614    0.4045    0.2308       356
+     Positif     0.9119    0.8722    0.8916      2636
+
+    accuracy                         0.8007      6582
+   macro avg     0.6552    0.6880    0.6530      6582
+weighted avg     0.8605    0.8007    0.8258      6582
+
+    Confusion Matrix:
+                Pred_Negatif  Pred_Netral  Pred_Positif
+Actual_Negatif          2827          591           172
+Actual_Netral            162          144            50
+Actual_Positif           180          157          2299
+------------------------------------------------------------------------------
+
+>>> SVM Kernel RBF
+    Hyperparameters   : {'kernel': 'rbf', 'C': 1.0, 'gamma': 'scale', 'class_weight': 'balanced'}
+    Accuracy          : 0.8762 (87.62%)
+    Precision (Macro) : 0.6991
+    Recall (Macro)    : 0.6427
+    F1-Score (Macro)  : 0.6496
+    F1-Score (Weight) : 0.8616
+    Support Vectors   : 16,355
+    Waktu Latih       : 313.00 detik
+    Waktu Prediksi    : 56.28 detik
+
+    Classification Report:
+              precision    recall  f1-score   support
+
+     Negatif     0.8706    0.9387    0.9034      3590
+      Netral     0.3204    0.0927    0.1438       356
+     Positif     0.9064    0.8968    0.9016      2636
+
+    accuracy                         0.8762      6582
+   macro avg     0.6991    0.6427    0.6496      6582
+weighted avg     0.8552    0.8762    0.8616      6582
+
+    Confusion Matrix:
+                Pred_Negatif  Pred_Netral  Pred_Positif
+Actual_Negatif          3370           44           176
+Actual_Netral            255           33            68
+Actual_Positif           246           26          2364
+------------------------------------------------------------------------------
