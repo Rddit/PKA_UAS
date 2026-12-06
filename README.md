@@ -1,6 +1,6 @@
 # Analisis Sentimen Ulasan Pengguna GTA VI Menggunakan Support Vector Machine (SVM)
 
-> **Proyek Akhir Mata Kuliah Pengantar Kecerdasan Artificial (PKA)**  
+> **Proyek Akhir Mata Kuliah Pengantar Kecerdasan Artificial (PKA)**
 > Klasifikasi sentimen ulasan pengguna *Grand Theft Auto VI (GTA VI)* menggunakan algoritma *Machine Learning* non-ANN: **Support Vector Machine (SVM)** dengan Python.
 
 ---
@@ -12,11 +12,12 @@
 Menganalisis ribuan ulasan secara manual tidak efisien dan rentan terhadap subjektivitas. Oleh karena itu, proyek ini menerapkan pendekatan *Natural Language Processing (NLP)* dan algoritma *Machine Learning* klasik berbasis **Support Vector Machine (SVM)** (non-ANN) untuk mengklasifikasikan sentimen ulasan pengguna secara otomatis, terukur, dan dapat direproduksi. Pemilihan SVM didasarkan pada efektivitasnya yang tinggi dalam menangani ruang fitur teks berdimensi tinggi seperti representasi **TF-IDF**.
 
 ### Tujuan Proyek
+
 1. Melakukan *Exploratory Data Analysis (EDA)* untuk memahami karakteristik dan distribusi data ulasan pengguna GTA VI.
 2. Membangun *pipeline* pembersihan dan *preprocessing* teks yang terstruktur dan modular.
 3. Menerapkan ekstraksi fitur teks menggunakan **TF-IDF** dan melatih beberapa variasi model **Support Vector Machine (SVM)** (*non-ANN*).
 4. Mengevaluasi serta membandingkan performa model secara komprehensif (*Accuracy*, *Precision*, *Recall*, *F1-Score*, dan *Confusion Matrix*).
-5. Menghasilkan artefak visual beresolusi tinggi (**300 DPI PNG**) dan laporan metrik (**CSV/TXT**) yang siap digunakan untuk kebutuhan **Bab IV Laporan**.
+5. Menghasilkan visual (**300 DPI PNG**) dan laporan metrik (**CSV/TXT**).
 
 ---
 
@@ -24,13 +25,13 @@ Menganalisis ribuan ulasan secara manual tidak efisien dan rentan terhadap subje
 
 Dataset mentah tersimpan pada `data/reviews.csv` dengan kolom utama sebagai berikut:
 
-| Kolom | Deskripsi |
-| :--- | :--- |
-| `platform` | Platform tempat ulasan dikirimkan (mis. `playstation-5`, dll.) |
-| `review_id` | Pengenal unik (*unique identifier*) untuk setiap ulasan |
-| `published_date` | Tanggal publikasi ulasan |
-| `score` | Skor penilaian numerik pengguna (skala 0–10) |
-| `review_text` | Teks ulasan mentah dari pengguna |
+| Kolom              | Deskripsi                                                 |
+| :----------------- | :-------------------------------------------------------- |
+| `platform`       | Tempat ulasan dikirimkan                                  |
+| `review_id`      | Pengenal unik (*unique identifier*) untuk setiap ulasan |
+| `published_date` | Tanggal publikasi ulasan                                  |
+| `score`          | Skor penilaian numerik pengguna (skala 0–10)             |
+| `review_text`    | Teks ulasan mentah dari pengguna                          |
 
 Hasil pembersihan teks dan pelabelan sentimen akan disimpan pada `data/cleaned_reviews.csv`.
 
@@ -61,18 +62,20 @@ PKA_UAS/
 ## 4. Cara Instalasi & Menjalankan Proyek
 
 ### Prasyarat
+
 - Python **3.9+** (disarankan Python 3.10 atau 3.11)
 - `pip` dan `venv` (atau `conda`)
 
 ### Langkah Instalasi
 
 1. **Kloning repositori dan masuk ke direktori proyek:**
+
    ```bash
    git clone <URL_REPOSITORI_GITHUB_ANDA>
    cd PKA_UAS
    ```
-
 2. **Buat dan aktifkan *virtual environment*:**
+
    - **Windows (PowerShell):**
      ```powershell
      python -m venv .venv
@@ -83,8 +86,8 @@ PKA_UAS/
      python3 -m venv .venv
      source .venv/bin/activate
      ```
-
 3. **Instal seluruh dependensi dari `requirements.txt`:**
+
    ```bash
    pip install --upgrade pip
    pip install -r requirements.txt
@@ -96,6 +99,7 @@ PKA_UAS/
    ```bash
    python src/train_svm.py
    ```
+
    *(atau `python -m src.train_svm`)*
 2. **Menjalankan Preprocessing Saja** (menghasilkan `data/cleaned_reviews.csv` dan `results/preprocessing_samples.csv`):
    ```bash
@@ -111,6 +115,7 @@ PKA_UAS/
 ## 5. Ringkasan Hasil Eksperimen (*Results Summary*)
 
 ### Ringkasan Dataset & Konfigurasi Eksperimen
+
 - **Data Mentah (`data/reviews.csv`):** `43.260` ulasan × `5` kolom (`platform`, `review_id`, `published_date`, `score`, `review_text`)
 - **Pasca-EDA (penghapusan 522 duplikat teks):** `42.738` ulasan
 - **Filter Bahasa Inggris (`langdetect`, `lang == 'en'`, `seed=42`):** `32.910` ulasan (`77,00%`) dari `45` bahasa terdeteksi (`9.828` ulasan non-Inggris seperti Spanyol `es` 11,29%, Portugis `pt` 5,60%, Prancis `fr` 1,90%, Jerman `de` 0,74%, Rusia `ru` 0,60%, dll. disisihkan)
@@ -124,17 +129,19 @@ PKA_UAS/
 
 ### Perbandingan Performa Model SVM (Non-ANN)
 
-| Model / Konfigurasi SVM | Accuracy | Precision (Macro) | Recall (Macro) | F1-Score (Macro) | F1-Score (Weighted) | Support Vectors | Waktu Latih |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **SVM Kernel Linear** (`C=1.0`, `class_weight='balanced'`) | `80,07%` | `65,52%` | **`68,80%`** | **`65,30%`** | `82,58%` | `13.658` | `255,06 dtk` |
-| **SVM Kernel RBF** (`C=1.0`, `gamma='scale'`, `class_weight='balanced'`) | **`87,62%`** | **`69,91%`** | `64,27%` | `64,96%` | **`86,16%`** | `16.355` | `357,51 dtk` |
+| Model / Konfigurasi SVM                                                              |       Accuracy       |  Precision (Macro)  |    Recall (Macro)    |   F1-Score (Macro)   | F1-Score (Weighted) | Support Vectors |  Waktu Latih  |
+| :----------------------------------------------------------------------------------- | :------------------: | :------------------: | :------------------: | :------------------: | :------------------: | :-------------: | :------------: |
+| **SVM Kernel Linear** (`C=1.0`, `class_weight='balanced'`)                 |      `80,07%`      |      `65,52%`      | **`68,80%`** | **`65,30%`** |      `82,58%`      |   `13.658`   | `255,06 dtk` |
+| **SVM Kernel RBF** (`C=1.0`, `gamma='scale'`, `class_weight='balanced'`) | **`87,62%`** | **`69,91%`** |      `64,27%`      |      `64,96%`      | **`86,16%`** |   `16.355`   | `357,51 dtk` |
 
 **Temuan Utama:**
+
 - Penambahan filter bahasa Inggris meningkatkan performa kedua model secara konsisten (**Accuracy RBF naik +2,27%** dari `85,35%` menjadi **`87,62%`**, dan **Accuracy Linear naik +1,92%** dari `78,15%` menjadi **`80,07%`**), sekaligus membersihkan seluruh WordCloud dari kata non-Inggris.
 - **SVM Kernel RBF** unggul signifikan pada **Accuracy (`87,62%` vs `80,07%`)** dan **Weighted F1-Score (`86,16%` vs `82,58%`)**, dengan F1 kelas Negatif **`90,34%`** dan Positif **`90,16%`**.
 - **SVM Kernel Linear** menghasilkan **Macro F1-Score sedikit lebih tinggi (`65,30%` vs `64,96%`)** karena lebih sensitif menangkap kelas minoritas **Netral** (Recall Netral `40,45%` vs `9,27%`) dengan waktu latih dan jumlah *support vectors* lebih rendah.
 
 ### Artefak Output di `results/` (300 DPI & Laporan Metrik)
+
 - `results/01_rating_distribution.png` — Grafik distribusi skor/rating awal (0–10)
 - `results/02_sentiment_distribution.png` — Grafik jumlah & proporsi kelas sentimen
 - `results/preprocessing_samples.csv` — 5 sampel perbandingan teks sebelum & sesudah preprocessing
