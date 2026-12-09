@@ -9,3 +9,5 @@ ektarr. (2026). *GTA VI User Reviews* [Data set]. Kaggle. https://www.kaggle.com
 Newzoo. (2026, November). *Games market 2026 year-to-date*. Newzoo. https://newzoo.com/articles/games-market-2026-year-to-date
 
 Pang, B., Lee, L., & Vaithyanathan, S. (2002). Thumbs up? Sentiment classification using machine learning techniques. In *Proceedings of the 2002 Conference on Empirical Methods in Natural Language Processing (EMNLP 2002)* (pp. 79–86). Association for Computational Linguistics. https://doi.org/10.3115/1118693.1118704
+
+Scikit-Learn Developers. (2026). *sklearn.svm.SVC — scikit-learn 1.9.1 documentation*. Scikit-learn. https://scikit-learn.org/stable/modules/generated/sklearn.svm.SVC.html

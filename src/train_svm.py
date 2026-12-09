@@ -10,7 +10,7 @@ Pipeline lengkap yang dijalankan secara berurutan:
    - Mendeteksi ketidakseimbangan kelas (class imbalance).
    - Menyimpan grafik distribusi sentimen ke ``results/02_sentiment_distribution.png`` (300 DPI).
 3. Text Preprocessing (``src/preprocessing.py``):
-   - Case folding, hapus URL/HTML/tanda baca/angka/karakter khusus, tokenization,
+   - Case folding, hapus tanda baca/angka/karakter khusus, tokenization,
      stopwords removal (NLTK + Scikit-Learn), dan lemmatization (WordNetLemmatizer).
    - Menyimpan dataset bersih ke ``data/cleaned_reviews.csv`` dan 5 sampel ke
      ``results/preprocessing_samples.csv``.

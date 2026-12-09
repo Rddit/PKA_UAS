@@ -6,7 +6,7 @@ Modul ini menyediakan:
 3. Konversi otomatis skor/rating ke label sentimen kategorikal berdasarkan skala rating.
 4. Pipeline pembersihan teks menyeluruh:
    - Case folding (lowercase)
-   - Penghapusan URL, email, tag HTML, tanda baca, angka, dan karakter khusus
+   - Penghapusan tanda baca, angka, dan karakter khusus
    - Tokenization (NLTK RegexpTokenizer)
    - Stopwords removal (NLTK & Scikit-Learn bahasa Inggris)
    - Lemmatization (NLTK WordNetLemmatizer)
@@ -67,9 +67,6 @@ SCORE_COLUMN_KEYWORDS = (
 )
 
 _TOKENIZER = RegexpTokenizer(r"[a-z]+")
-_URL_PATTERN = re.compile(r"https?://\S+|www\.\S+", flags=re.IGNORECASE)
-_HTML_PATTERN = re.compile(r"<.*?>")
-_EMAIL_PATTERN = re.compile(r"\S+@\S+")
 _NON_ALPHA_PATTERN = re.compile(r"[^a-z\s]")
 _WHITESPACE_PATTERN = re.compile(r"\s+")
 
@@ -299,9 +296,7 @@ def _detect_lang_single(text: Any) -> str:
     """Mendeteksi kode bahasa ISO-639-1 dari satu teks ulasan."""
     if not isinstance(text, str):
         return "unknown"
-    snippet = _URL_PATTERN.sub(" ", text)
-    snippet = _HTML_PATTERN.sub(" ", snippet)
-    snippet = _WHITESPACE_PATTERN.sub(" ", snippet).strip()[:500]
+    snippet = _WHITESPACE_PATTERN.sub(" ", text).strip()[:500]
     if not snippet or not any(ch.isalpha() for ch in snippet):
         return "unknown"
     try:
@@ -466,11 +461,10 @@ def clean_text(
 
     Tahapan:
         1. Case folding (lowercase)
-        2. Penghapusan URL, email, dan tag HTML
-        3. Penghapusan tanda baca, angka, dan karakter khusus
-        4. Tokenization menggunakan NLTK RegexpTokenizer
-        5. Stopwords removal (bahasa Inggris: NLTK + Scikit-Learn)
-        6. Lemmatization menggunakan NLTK WordNetLemmatizer
+        2. Penghapusan tanda baca, angka, dan karakter khusus
+        3. Tokenization menggunakan NLTK RegexpTokenizer
+        4. Stopwords removal (bahasa Inggris: NLTK + Scikit-Learn)
+        5. Lemmatization menggunakan NLTK WordNetLemmatizer
     """
     if not isinstance(text, str) or not text.strip():
         return ""
@@ -484,18 +478,14 @@ def clean_text(
 
     # 1. Case folding
     cleaned = text.lower()
-    # 2. Hapus URL, tag HTML, dan email
-    cleaned = _URL_PATTERN.sub(" ", cleaned)
-    cleaned = _HTML_PATTERN.sub(" ", cleaned)
-    cleaned = _EMAIL_PATTERN.sub(" ", cleaned)
-    # 3. Hapus tanda baca, angka, dan karakter khusus (hanya huruf a-z dan spasi)
+    # 2. Hapus tanda baca, angka, dan karakter khusus (hanya huruf a-z dan spasi)
     cleaned = _NON_ALPHA_PATTERN.sub(" ", cleaned)
     cleaned = _WHITESPACE_PATTERN.sub(" ", cleaned).strip()
 
-    # 4. Tokenization
+    # 3. Tokenization
     tokens = _TOKENIZER.tokenize(cleaned)
 
-    # 5 & 6. Stopwords removal + Lemmatization (pakai cache agar kata sama tidak diproses ulang)
+    # 4 & 5. Stopwords removal + Lemmatization (pakai cache agar kata sama tidak diproses ulang)
     processed_tokens = []
     for token in tokens:
         if len(token) <= 1 or token in stop_words:
